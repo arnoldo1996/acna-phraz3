@@ -16,11 +16,11 @@ namespace phraz3::theme
     inline  juce::Colour textDim     { 0xff7e8798 };
     inline  juce::Colour textFaint   { 0xff525a67 };
 
-    inline const juce::Colour accent      { 0xffc9f75a };
-    inline const juce::Colour accentCool  { 0xff45dfd1 };
-    inline const juce::Colour accentWarm  { 0xffff8a3d };
-    inline const juce::Colour accentViolet{ 0xffb38cff };
-    inline const juce::Colour danger      { 0xffff5f5f };
+    inline juce::Colour accent      { 0xffc9f75a };
+    inline juce::Colour accentCool  { 0xff45dfd1 };
+    inline juce::Colour accentWarm  { 0xffff8a3d };
+    inline juce::Colour accentViolet{ 0xffb38cff };
+    inline juce::Colour danger      { 0xffff5f5f };
 
     inline juce::Font displayFont (float height)
     {
@@ -81,6 +81,11 @@ inline void refreshBrandPalette()
     text = p.text;
     textDim = p.textMuted;
     textFaint = p.textFaint;
+    accent = p.accent;
+    accentCool = p.secondary;
+    accentWarm = p.accentSoft;
+    accentViolet = p.secondaryDim;
+    danger = p.danger;
 }
 
 inline struct BrandThemeInit
@@ -93,4 +98,5 @@ inline struct BrandThemeInit
     }
 } brandThemeInit;
 }
+
 
