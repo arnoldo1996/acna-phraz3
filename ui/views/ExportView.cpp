@@ -1,5 +1,6 @@
 #include "views/ExportView.h"
 
+#include "AcnaUserPaths.h"
 #include "export/MidiExporter.h"
 
 namespace phraz3
@@ -125,7 +126,7 @@ namespace phraz3
 
         fileChooser = std::make_unique<juce::FileChooser> (
             "Export phrase",
-            juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile (suggested),
+            acna::userpaths::exports ("PHRAZ3").getChildFile (suggested),
             "*.wav");
 
         fileChooser->launchAsync (juce::FileBrowserComponent::saveMode
@@ -172,7 +173,7 @@ namespace phraz3
     {
         fileChooser = std::make_unique<juce::FileChooser> (
             "Choose a folder for the variation bank",
-            juce::File::getSpecialLocation (juce::File::userMusicDirectory),
+            acna::userpaths::exports ("PHRAZ3"),
             juce::String());
 
         fileChooser->launchAsync (juce::FileBrowserComponent::openMode
@@ -243,7 +244,7 @@ namespace phraz3
 
         fileChooser = std::make_unique<juce::FileChooser> (
             "Export MIDI",
-            juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile (suggested),
+            acna::userpaths::exports ("PHRAZ3").getChildFile (suggested),
             "*.mid");
 
         fileChooser->launchAsync (juce::FileBrowserComponent::saveMode

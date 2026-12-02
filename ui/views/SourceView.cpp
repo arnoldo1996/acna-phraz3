@@ -1,5 +1,7 @@
 #include "views/SourceView.h"
 
+#include "AcnaUserPaths.h"
+
 namespace phraz3
 {
     class SourceView::SourceListModel : public juce::ListBoxModel
@@ -384,7 +386,7 @@ namespace phraz3
     void SourceView::openProject()
     {
         fileChooser = std::make_unique<juce::FileChooser> ("Open project",
-                                                          juce::File::getSpecialLocation (juce::File::userDocumentsDirectory),
+                                                          acna::userpaths::presets ("PHRAZ3"),
                                                           "*.phraz3");
 
         fileChooser->launchAsync (juce::FileBrowserComponent::openMode
@@ -408,7 +410,7 @@ namespace phraz3
     void SourceView::saveProject()
     {
         fileChooser = std::make_unique<juce::FileChooser> ("Save project",
-                                                          juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
+                                                          acna::userpaths::presets ("PHRAZ3")
                                                               .getChildFile (state.projectName + ".phraz3"),
                                                           "*.phraz3");
 
@@ -451,7 +453,7 @@ namespace phraz3
     {
         fileChooser = std::make_unique<juce::FileChooser> (
             "Save preset (with audio)",
-            juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
+            acna::userpaths::presets ("PHRAZ3")
                 .getChildFile (state.projectName + ".phraz3p"),
             "*.phraz3p");
 
@@ -481,7 +483,7 @@ namespace phraz3
     {
         fileChooser = std::make_unique<juce::FileChooser> (
             "Load preset",
-            juce::File::getSpecialLocation (juce::File::userDocumentsDirectory),
+            acna::userpaths::presets ("PHRAZ3"),
             "*.phraz3p");
 
         fileChooser->launchAsync (juce::FileBrowserComponent::openMode

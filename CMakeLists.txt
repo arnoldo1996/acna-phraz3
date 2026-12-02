@@ -96,11 +96,14 @@ target_link_libraries(phraz3_ui INTERFACE
 
 juce_add_gui_app(PHRAZ3Standalone
     PRODUCT_NAME "ACNA PHRAZ3"
-    COMPANY_NAME "ACNA"
-    BUNDLE_ID "com.acna.phraz3"
+    COMPANY_NAME "ACNA Audio"
+    BUNDLE_ID "audio.acna.phraz3"
     MICROPHONE_PERMISSION_ENABLED TRUE
     MICROPHONE_PERMISSION_TEXT "PHRAZ3 records audio from your input device."
-    DOCUMENT_EXTENSIONS "phraz3")
+    DOCUMENT_EXTENSIONS "phraz3"
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    )
 
 target_sources(PHRAZ3Standalone PRIVATE apps/standalone/Main.cpp)
 target_link_libraries(PHRAZ3Standalone PRIVATE
@@ -115,18 +118,23 @@ target_compile_definitions(PHRAZ3Standalone PRIVATE
 juce_add_plugin(PHRAZ3
     FORMATS VST3
     PRODUCT_NAME "ACNA PHRAZ3"
-    COMPANY_NAME "ACNA"
-    BUNDLE_ID "com.acna.phraz3"
+    DESCRIPTION "Generative audio phrase workstation"
+    PLUGIN_CATEGORY "Instrument"
+    COMPANY_NAME "ACNA Audio"
+    BUNDLE_ID "audio.acna.phraz3"
     PLUGIN_MANUFACTURER_CODE Acna
-    PLUGIN_CODE Phr3
+    PLUGIN_CODE AcP3
     IS_SYNTH FALSE
     IS_MIDI_EFFECT FALSE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD FALSE
-    VST3_CATEGORIES "Fx;Generator"
-    AU_MAIN_TYPE kAudioUnitType_Generator)
+    VST3_CATEGORIES "Instrument"
+    AU_MAIN_TYPE kAudioUnitType_Generator
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    )
 
 target_sources(PHRAZ3 PRIVATE
     apps/plugin/PluginProcessor.cpp
@@ -154,8 +162,8 @@ if (PHRAZ3_BUILD_APPS AND PHRAZ3_BUILD_PLUGIN_HOST)
 
 juce_add_gui_app(PHRAZ3PluginHost
     PRODUCT_NAME "PHRAZ3 Plugin Host"
-    COMPANY_NAME "ACNA"
-    BUNDLE_ID "com.acna.phraz3host")
+    COMPANY_NAME "ACNA Audio"
+    BUNDLE_ID "audio.acna.phraz3host")
 
 target_sources(PHRAZ3PluginHost PRIVATE apps/pluginhost/Main.cpp)
 

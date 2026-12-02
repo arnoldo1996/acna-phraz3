@@ -29,6 +29,7 @@ namespace phraz3
 
         void paint (juce::Graphics&) override;
         void resized() override;
+        bool keyPressed (const juce::KeyPress&) override;
 
     private:
         enum class Tab { perform = 0, source, layers, slice, design, fx, exportTab };

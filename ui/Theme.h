@@ -1,19 +1,20 @@
-#pragma once
+﻿#pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#include "AcnaBrandTheme.h"
 
 namespace phraz3::theme
 {
-    inline const juce::Colour bg          { 0xff0a0b0e };
-    inline const juce::Colour panel       { 0xff11141a };
-    inline const juce::Colour panelRaised { 0xff191d25 };
-    inline const juce::Colour panelDeep   { 0xff0d1015 };
-    inline const juce::Colour line        { 0xff242a33 };
-    inline const juce::Colour lineBright  { 0xff3a434f };
+    inline  juce::Colour bg          { 0xff0a0b0e };
+    inline  juce::Colour panel       { 0xff11141a };
+    inline  juce::Colour panelRaised { 0xff191d25 };
+    inline  juce::Colour panelDeep   { 0xff0d1015 };
+    inline  juce::Colour line        { 0xff242a33 };
+    inline  juce::Colour lineBright  { 0xff3a434f };
 
-    inline const juce::Colour text        { 0xffe9edf3 };
-    inline const juce::Colour textDim     { 0xff7e8798 };
-    inline const juce::Colour textFaint   { 0xff525a67 };
+    inline  juce::Colour text        { 0xffe9edf3 };
+    inline  juce::Colour textDim     { 0xff7e8798 };
+    inline  juce::Colour textFaint   { 0xff525a67 };
 
     inline const juce::Colour accent      { 0xffc9f75a };
     inline const juce::Colour accentCool  { 0xff45dfd1 };
@@ -67,4 +68,29 @@ namespace phraz3::theme
         g.setFont (monoFont (9.5f));
         g.drawText (label, bounds, juce::Justification::centred);
     }
+
+inline void refreshBrandPalette()
+{
+    const auto& p = acna::brandtheme::palette();
+    bg = p.background;
+    panel = p.surface;
+    panelRaised = p.surfaceAlt;
+    panelDeep = p.backgroundAlt;
+    line = p.border;
+    lineBright = p.borderStrong;
+    text = p.text;
+    textDim = p.textMuted;
+    textFaint = p.textFaint;
 }
+
+inline struct BrandThemeInit
+{
+    BrandThemeInit()
+    {
+        acna::brandtheme::initProduct (acna::brandtheme::Product::Phraz3);
+        refreshBrandPalette();
+        acna::brandtheme::addListener ([] { refreshBrandPalette(); });
+    }
+} brandThemeInit;
+}
+

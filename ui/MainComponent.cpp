@@ -1,5 +1,6 @@
-#include "MainComponent.h"
+﻿#include "MainComponent.h"
 
+#include "AcnaBrand.h"
 #include "Meters.h"
 
 namespace phraz3
@@ -101,6 +102,16 @@ namespace phraz3
         state.removeChangeListener (this);
     }
 
+    bool MainComponent::keyPressed (const juce::KeyPress& key)
+    {
+        if (acna::brandtheme::handleThemeKey (key))
+        {
+            repaint();
+            return true;
+        }
+        return false;
+    }
+
     void MainComponent::paint (juce::Graphics& g)
     {
         g.fillAll (theme::bg);
@@ -114,14 +125,11 @@ namespace phraz3
         g.drawHorizontalLine (header.getBottom() - 1, 0.0f, (float) getWidth());
 
         // Logo.
-        g.setColour (theme::accent);
-        g.fillRoundedRectangle (juce::Rectangle<float> (14.0f, 20.0f, 6.0f, 26.0f), 2.0f);
+        acna::brand::drawMark (g, juce::Rectangle<float> (14.0f, 16.0f, 14.0f, 14.0f),
+                               theme::text, theme::accent);
 
-        g.setColour (theme::text);
+        g.setColour (theme::accent);
         g.setFont (theme::displayFont (20.0f));
-        g.drawText ("ACNA", 28, 16, 70, 18, juce::Justification::centredLeft);
-
-        g.setColour (theme::accent);
         g.drawText ("PHRAZ3", 28, 31, 90, 22, juce::Justification::centredLeft);
 
         g.setColour (theme::textFaint);
@@ -297,3 +305,4 @@ namespace phraz3
         performView.showPageByName (name);
     }
 }
+

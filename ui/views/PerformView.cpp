@@ -1,5 +1,7 @@
 #include "views/PerformView.h"
 
+#include "AcnaUserPaths.h"
+
 namespace phraz3
 {
     PerformView::PerformView (AppState& stateIn)
@@ -458,7 +460,7 @@ namespace phraz3
     {
         fileChooser = std::make_unique<juce::FileChooser> (
             "Save preset (with audio)",
-            juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
+            acna::userpaths::presets ("PHRAZ3")
                 .getChildFile (state.projectName + ".phraz3p"),
             "*.phraz3p");
 
